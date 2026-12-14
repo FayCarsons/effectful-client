@@ -124,7 +124,11 @@ library
 
   if flag(tls)
     exposed-modules: Effectful.Http.TLS
-    build-depends:   http-client-tls >=0.4 && <0.5
+    build-depends:
+        crypton-connection >=0.4.5 && <0.5
+      , data-default       >=0.8   && <0.9
+      , http-client-tls    >=0.4   && <0.5
+      , network-uri        >=2.6.4 && <2.7
 
 test-suite effectful-client-test
   import:
@@ -153,3 +157,8 @@ test-suite effectful-client-test
     , http-types
     , network             >=3.2     && <3.3
     , text
+
+  if flag(tls)
+    other-modules: ManagerSpec
+    build-depends: http-client-tls
+    cpp-options:   -DTLS
