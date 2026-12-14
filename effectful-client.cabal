@@ -160,4 +160,5 @@ test-suite effectful-client-test
 
   if flag(tls)
     other-modules: ManagerSpec
+    build-depends: http-client-tls
     cpp-options:   -DTLS
